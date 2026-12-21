@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!--
+  店舗ページのテンプレート（例：上本町／きたがき）
+  ・新しい店舗を作るとき：このフォルダごとコピーし、フォルダ名を地名に（例 stores/namba/）。
+    「★差し替え」とコメントした箇所を書き換え、assets/js/stores.js の page にパスを入れてください。
+  ・店長交代で店名が変わったとき：★差し替えの「店名・店長」部分だけ直せばOK。URLは変わりません。
+  ・オープニング募集のとき：<body> に class="is-opening" を付けると、オープン情報の枠が表示されます。
+-->
+<html lang="ja" data-root="../../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八百屋とごはん きたがき（上本町）の求人｜八百屋とごはん 採用サイト</title><!-- ★差し替え -->
+<meta name="description" content="大阪上本町駅から徒歩3分の「八百屋とごはん きたがき」で、正社員・アルバイトを募集しています。栄養士監修の定食を、朝から夜まで出すお店です。"><!-- ★差し替え -->
+<link rel="icon" href="../../assets/img/logo-yaoya.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="header__logo" href="../../">
+      <img src="../../assets/img/logo-yaoya.png" alt="八百屋とごはん" width="58" height="58">
+      <span><b>採用サイト</b>大阪・神戸 9店舗</span>
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <ul>
+        <li><a href="#message">店長より</a></li>
+        <li><a href="#about">この店について</a></li>
+        <li><a href="#jobs">募集要項</a></li>
+        <li><a href="#access">アクセス</a></li>
+        <li><a href="../">ほかの店舗</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary header__cta" href="#entry">この店に応募する</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <ul>
+    <li><a href="#message">店長より</a></li>
+    <li><a href="#about">この店について</a></li>
+    <li><a href="#jobs">募集要項</a></li>
+    <li><a href="#access">アクセス</a></li>
+    <li><a href="../">ほかの店舗</a></li>
+    <li><a href="../../">採用トップ</a></li>
+  </ul>
+  <a class="btn btn--primary" href="#entry">この店に応募する</a>
+</div>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくず">
+    <ol><li><a href="../../">採用トップ</a></li><li><a href="../">店舗一覧</a></li><li aria-current="page">きたがき（上本町）</li></ol><!-- ★差し替え -->
+  </nav>
+
+  <!-- ヒーロー -->
+  <section class="shop-hero" data-hero aria-labelledby="shop-title">
+    <div class="shop-hero__media">
+      <picture><!-- ★差し替え：店舗写真 -->
+        <source media="(min-width: 1024px)" srcset="../../assets/img/kitagaki-hero-pc.jpg">
+        <img src="../../assets/img/kitagaki-hero-sp.jpg" alt="店の前で両手を広げるきたがきのスタッフ" width="1000" height="1333" fetchpriority="high">
+      </picture>
+      <p class="shop-hero__name" aria-hidden="true">きたがき<small>上本町</small></p><!-- ★差し替え：のれん -->
+    </div>
+    <div class="shop-hero__body">
+      <p class="shop-hero__brand">八百屋とごはん きたがき（上本町）</p>
+      <h1 id="shop-title">一緒に店をつくる人を<br>募集しています。</h1><!-- ★差し替え -->
+      <p class="lead">2026年7月、上本町にできた新しい店です。駅から歩いて3分、39席。カウンターと座敷があり、ひとりのお客さまも家族連れも来られます。</p><!-- ★差し替え -->
+      <div class="shop-hero__jobs" aria-label="募集中の職種"><span>正社員</span><span>アルバイト・パート</span></div><!-- ★差し替え --><span class="tbd" style="display:inline-block;margin-top:8px">【要確認】募集状況</span>
+      <div class="shop-hero__actions">
+        <a class="btn btn--primary" href="#entry">この店に応募する</a>
+        <a class="btn btn--line" href="#">LINEで見学を予約</a><!-- 【要確認】LINE URL -->
+      </div>
+    </div>
+  </section>
+
+  <!-- オープニング募集のときだけ表示（body に is-opening） -->
+  <section class="opening section" style="padding-bottom:0" aria-label="オープン情報">
+    <div class="wrap">
+      <div class="opening__box">
+        <p style="font-family:var(--hand);font-size:22px">NEW OPEN ◯月◯日</p>
+        <h2 style="font-size:24px">オープニングメンバーを募集しています</h2>
+        <p>説明会：◯月◯日（◯）14:00〜／◯月◯日（◯）19:00〜　会場：店舗（工事中のため近くの会場）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 店長メッセージ -->
+  <section class="section" id="message" aria-labelledby="msg-title">
+    <div class="wrap message">
+      <img src="../../assets/img/staff-kitagaki.jpg" alt="キッチンに立つ店長" width="900" height="1125" loading="lazy"><!-- ★差し替え -->
+      <div>
+        <span class="heading__kicker">店長より</span>
+        <h2 id="msg-title">「ただいま」と言いたくなる店に<br>したいと思っています。<span class="tbd">【要確認】</span></h2>
+        <p>店長のメッセージが入ります。どうして八百屋とごはんで働き始めたのか、自分の名前の店で大事にしていること、どんな人と一緒に働きたいか。<span class="tbd">【要確認】取材後に差し替え</span></p>
+        <p>上本町は、近鉄の駅や学校、オフィスが近く、昼は会社員の方、夜は家族連れが多い街です。そんなお客さまに、毎日食べても体にやさしい定食を出しています。</p>
+        <p class="message__sign">店長<b>北垣 ◯◯</b> <span class="tbd">【要確認】</span></p><!-- ★差し替え -->
+      </div>
+    </div>
+  </section>
+
+  <!-- この店について -->
+  <section class="section section--kraft" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="heading">
+        <span class="heading__kicker">この店について</span>
+        <h2 id="about-title">上本町の、39席の食堂。</h2>
+      </div>
+      <div class="shop-info">
+        <dl><!-- ★差し替え -->
+          <div><dt>店名</dt><dd>八百屋とごはん きたがき</dd></div>
+          <div><dt>住所</dt><dd>大阪市天王寺区上本町6-4-17<br>カネマサ上本町101</dd></div>
+          <div><dt>アクセス</dt><dd>近鉄・大阪メトロ 大阪上本町駅から徒歩3分 <span class="tbd">【要確認】</span></dd></div>
+          <div><dt>営業時間</dt><dd>11:00〜23:00（L.O. 22:30）</dd></div>
+          <div><dt>席数</dt><dd>39席（カウンター・座敷あり）</dd></div>
+          <div><dt>オープン</dt><dd>2026年7月30日</dd></div>
+          <div><dt>スタッフ</dt><dd>◯名（社員◯名・アルバイト◯名） <span class="tbd">【要確認】</span></dd></div>
+        </dl>
+        <div>
+          <h3 style="font-size:18px;margin-bottom:16px">働ける時間帯</h3>
+          <div class="slots"><!-- ★差し替え：バーは 9:00〜24:00 を100%とした位置 -->
+            <div class="slot"><b>朝〜昼</b><span>9:00〜15:00　仕込み・ランチ</span><div class="slot__bar"><i style="left:0;width:40%"></i></div></div>
+            <div class="slot"><b>昼〜夕方</b><span>11:00〜17:00　ランチ・片付け</span><div class="slot__bar"><i style="left:13%;width:40%"></i></div></div>
+            <div class="slot"><b>夜</b><span>17:00〜23:00　夜の営業・閉店</span><div class="slot__bar"><i style="left:53%;width:40%"></i></div></div>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px">週2日・1日3時間から相談できます。<span class="tbd">【要確認】</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 店の様子 -->
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="heading">
+        <span class="heading__kicker">店の様子</span>
+        <h2 id="gallery-title">毎日、ここで仕込んでいます。</h2>
+      </div>
+      <div class="gallery"><!-- ★差し替え -->
+        <img src="../../assets/img/kitagaki-cook.jpg" alt="味噌汁をよそうスタッフ" width="900" height="675" loading="lazy">
+        <img src="../../assets/img/onions.jpg" alt="提携農家さんから届いた玉ねぎ" width="900" height="675" loading="lazy">
+        <img src="../../assets/img/saba.jpg" alt="継ぎ足しのタレで煮たサバ" width="900" height="675" loading="lazy">
+        <img src="../../assets/img/kitagaki-pour.jpg" alt="鍋のタレを移すスタッフ" width="900" height="675" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 募集要項（この店） -->
+  <section class="section section--kraft" id="jobs" aria-labelledby="jobs-title">
+    <div class="wrap">
+      <div class="heading">
+        <span class="heading__kicker">募集要項</span>
+        <h2 id="jobs-title">きたがきで募集している仕事</h2><!-- ★差し替え -->
+      </div>
+      <div data-tabs>
+        <div class="tabs__list" role="tablist" aria-label="雇用形態">
+          <button class="tabs__btn" role="tab" id="tab-full" aria-controls="panel-full" aria-selected="true">正社員</button>
+          <button class="tabs__btn" role="tab" id="tab-part" aria-controls="panel-part" aria-selected="false" tabindex="-1">アルバイト・パート</button>
+        </div>
+        <div class="tabs__panel req" role="tabpanel" id="panel-full" aria-labelledby="tab-full">
+          <dl>
+            <div><dt>仕事内容</dt><dd>ホール・キッチン業務。慣れてきたら仕込みの段取りやシフト管理もお任せします。</dd></div>
+            <div><dt>給与</dt><dd>月給26万円〜 <span class="tbd">【要確認】</span></dd></div>
+            <div><dt>勤務時間</dt><dd>9:00〜24:00の間でシフト制 <span class="tbd">【要確認】</span></dd></div>
+            <div><dt>休日・待遇</dt><dd>週休2日制、昇給、家族手当、各種社会保険完備、まかないあり <span class="tbd">【要確認】</span></dd></div>
+            <div><dt>勤務地</dt><dd>八百屋とごはん きたがき（大阪上本町駅から徒歩3分）</dd></div>
+          </dl>
+        </div>
+        <div class="tabs__panel req" role="tabpanel" id="panel-part" aria-labelledby="tab-part" hidden>
+          <dl>
+            <div><dt>仕事内容</dt><dd>ホール（ご案内、配膳、会計）またはキッチン（仕込み、盛り付け）</dd></div>
+            <div><dt>給与</dt><dd>時給1,200円〜 <span class="tbd">【要確認】</span>、交通費支給</dd></div>
+            <div><dt>勤務時間</dt><dd>週2日・1日3時間〜、上の「働ける時間帯」から相談</dd></div>
+            <div><dt>こんな方に</dt><dd>上本町・天王寺・谷町九丁目エリアに住んでいる方、通学・通勤している方</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- アクセス -->
+  <section class="section" id="access" aria-labelledby="access-title">
+    <div class="wrap shop-info">
+      <div>
+        <span class="heading__kicker">アクセス</span>
+        <h2 id="access-title" style="font-size:clamp(24px,3.6vw,34px);margin-bottom:20px">大阪上本町駅から、歩いて3分。</h2>
+        <p>大阪市天王寺区上本町6-4-17 カネマサ上本町101</p>
+        <p style="margin-top:12px;color:var(--muted);font-size:14px">近鉄「大阪上本町」駅、大阪メトロ「谷町九丁目」駅が近く、通勤・通学の途中で寄りやすい場所です。<span class="tbd">【要確認】</span></p>
+      </div>
+      <div class="map">
+        <iframe title="八百屋とごはん きたがきの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%8C%BA%E4%B8%8A%E6%9C%AC%E7%94%BA6-4-17&output=embed"></iframe><!-- ★差し替え：住所 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ブランド共通 -->
+  <section class="section section--kraft" aria-labelledby="brand-title">
+    <div class="wrap">
+      <div class="heading">
+        <span class="heading__kicker">八百屋とごはんについて</span>
+        <h2 id="brand-title">どの店も、同じ考え方でつくっています。</h2>
+      </div>
+      <div class="brand-mini">
+        <a href="../../#farmers">
+          <img src="../../assets/img/farm-hands.jpg" alt="" width="800" height="1000" loading="lazy">
+          <div><b>提携農家さんの野菜</b><span>農薬を使わずに育てる農家さんから届く野菜を、店で仕込んでいます。</span></div>
+        </a>
+        <a href="../../#nutrition">
+          <img src="../../assets/img/genki.jpg" alt="" width="1000" height="750" loading="lazy">
+          <div><b>栄養士が監修した定食</b><span>元気定食、回復定食、一日定食。その日の体に合わせて選べます。</span></div>
+        </a>
+        <a href="../../#noren">
+          <img src="../../assets/img/noren.jpg" alt="" width="1100" height="1375" loading="lazy">
+          <div><b>店の名前は、店長の名前</b><span>いつか、のれんに自分の名前を。店長までの道のり。</span></div>
+        </a>
+        <a href="../">
+          <img src="../../assets/img/isana.jpg" alt="" width="900" height="675" loading="lazy">
+          <div><b>ほかの店舗も見る</b><span>大阪・神戸に9店舗。朝から開く店もあります。</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 応募 -->
+  <section class="section" id="entry" aria-labelledby="entry-title">
+    <div class="wrap">
+      <div class="heading">
+        <span class="heading__kicker">応募する</span>
+        <h2 id="entry-title">きたがきで働いてみませんか。</h2><!-- ★差し替え -->
+      </div>
+      <div class="entry">
+        <div class="entry__line">
+          <h3>まずは見学から</h3>
+          <p>営業中のお店を見てから決めたい方は、LINEで希望の日時を送ってください。</p>
+          <a class="btn btn--line" href="#">LINEで見学を予約する</a><!-- 【要確認】LINE URL -->
+        </div>
+        <!-- 【要確認】送信先を設定。希望店舗はこの店が選ばれた状態で開きます（data-default） -->
+        <form class="form" action="#" method="post">
+          <div class="form__row">
+            <div><label for="f-name">お名前<span class="req-mark">必須</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div><label for="f-tel">電話番号<span class="req-mark">必須</span></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          </div>
+          <div class="form__row">
+            <div><label for="f-job">希望する働き方<span class="req-mark">必須</span></label>
+              <select id="f-job" name="job" required>
+                <option value="">選んでください</option>
+                <option>正社員</option><option>アルバイト・パート</option><option>まだ決めていない</option>
+              </select>
+            </div>
+            <div><label for="f-store">希望する店舗</label><select id="f-store" name="store" data-default="kamihonmachi"></select></div><!-- ★差し替え -->
+          </div>
+          <div><label for="f-msg">質問・希望の時間帯など</label><textarea id="f-msg" name="message"></textarea></div>
+          <p class="form__note">送信いただいた情報は、採用の連絡のためだけに使います。<a href="#">個人情報の取り扱い</a><span class="tbd">【要確認】</span></p>
+          <button class="btn btn--primary" type="submit">この内容で応募する</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__logos">
+      <img src="../../assets/img/logo-yaoya-white.png" alt="八百屋とごはん" width="72" height="72">
+      <img src="../../assets/img/logo-sasaya.png" alt="SASAYA Holdings" width="150" height="26">
+    </div>
+    <nav aria-label="フッター">
+      <ul>
+        <li><a href="../../">採用トップ</a></li>
+        <li><a href="../">店舗一覧</a></li>
+        <li><a href="https://sasaya-company.jp/">運営会社</a></li>
+        <li><a href="#">個人情報の取り扱い</a></li>
+      </ul>
+    </nav>
+    <p>&copy; SASAYA Holdings.</p>
+  </div>
+</footer>
+
+<div class="fixed-cta">
+  <a class="btn btn--line" href="#">見学を予約</a>
+  <a class="btn btn--primary" href="#entry">この店に応募</a>
+</div>
+
+<script src="../../assets/js/stores.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

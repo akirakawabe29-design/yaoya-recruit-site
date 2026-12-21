@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>店舗一覧｜八百屋とごはん 採用サイト</title>
+<meta name="description" content="八百屋とごはんの店舗一覧。大阪（梅田・本町・難波・上本町）と神戸三宮の9店舗で、正社員・アルバイトを募集しています。">
+<link rel="icon" href="../assets/img/logo-yaoya.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="header__logo" href="../">
+      <img src="../assets/img/logo-yaoya.png" alt="八百屋とごはん" width="58" height="58">
+      <span><b>採用サイト</b>大阪・神戸 9店舗</span>
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <ul>
+        <li><a href="../#farmers">提携農家</a></li>
+        <li><a href="../#nutrition">栄養士の献立</a></li>
+        <li><a href="../#noren">店の名前</a></li>
+        <li><a href="../#people">働く人</a></li>
+        <li><a href="./" aria-current="page">店舗</a></li>
+        <li><a href="../#jobs">募集要項</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary header__cta" href="../#entry">応募する</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <ul>
+    <li><a href="../">トップ</a></li>
+    <li><a href="../#farmers">提携農家</a></li>
+    <li><a href="../#nutrition">栄養士の献立</a></li>
+    <li><a href="../#noren">店の名前は、店長の名前</a></li>
+    <li><a href="../#people">働く人</a></li>
+    <li><a href="./">店舗一覧</a></li>
+    <li><a href="../#jobs">募集要項</a></li>
+  </ul>
+  <a class="btn btn--primary" href="../#entry">応募する</a>
+</div>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくず">
+    <ol><li><a href="../">採用トップ</a></li><li aria-current="page">店舗一覧</li></ol>
+  </nav>
+
+  <div class="page-title wrap" data-hero>
+    <h1>店舗一覧</h1>
+    <p>八百屋とごはんは、大阪と神戸に9店舗あります。店名はそれぞれの店長の名前です。通いやすい場所や、働きたい時間帯で選んでください。</p>
+  </div>
+
+  <section class="section" style="padding-top:40px" aria-label="店舗">
+    <div class="wrap" data-store-list>
+      <div class="filters" role="group" aria-label="エリアで絞り込む"></div>
+      <div class="store-grid" aria-live="polite"></div>
+      <noscript><p>店舗一覧の表示にはJavaScriptを有効にしてください。</p></noscript>
+    </div>
+  </section>
+
+  <section class="section section--kraft" id="entry" aria-labelledby="entry-title">
+    <div class="wrap" style="text-align:center">
+      <h2 id="entry-title" style="font-size:clamp(22px,3.6vw,32px)">どの店にするか迷ったら、<br>相談してください。</h2>
+      <p style="margin:16px auto 28px;max-width:32em;color:var(--muted)">住んでいる場所や働きたい時間をお聞きして、合う店をご案内します。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a class="btn btn--line" href="#">LINEで相談する</a><!-- 【要確認】LINE URL -->
+        <a class="btn btn--primary" href="../#entry">応募フォームへ</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__logos">
+      <img src="../assets/img/logo-yaoya-white.png" alt="八百屋とごはん" width="72" height="72">
+      <img src="../assets/img/logo-sasaya.png" alt="SASAYA Holdings" width="150" height="26">
+    </div>
+    <nav aria-label="フッター">
+      <ul>
+        <li><a href="../">採用トップ</a></li>
+        <li><a href="../#jobs">募集要項</a></li>
+        <li><a href="https://sasaya-company.jp/">運営会社</a></li>
+        <li><a href="#">個人情報の取り扱い</a></li>
+      </ul>
+    </nav>
+    <p>&copy; SASAYA Holdings.</p>
+  </div>
+</footer>
+
+<div class="fixed-cta">
+  <a class="btn btn--line" href="#">LINEで質問</a>
+  <a class="btn btn--primary" href="../#entry">応募する</a>
+</div>
+
+<script src="../assets/js/stores.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
