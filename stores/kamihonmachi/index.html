@@ -3,16 +3,17 @@
   店舗ページのテンプレート（例：上本町／きたがき）
   ・新しい店舗を作るとき：このフォルダごとコピーし、フォルダ名を地名に（例 stores/namba/）。
     「★差し替え」とコメントした箇所を書き換え、assets/js/stores.js の page にパスを入れてください。
-  ・店長交代で店名が変わったとき：★差し替えの「店名・店長」部分だけ直せばOK。URLは変わりません。
+  ・店長交代で店名が変わったとき：★差し替えの「店名・店長」部分を直せばOK。URLは変わりません。
   ・オープニング募集のとき：<body> に class="is-opening" を付けると、オープン情報の枠が表示されます。
+  ・このページは「店が人を選ぶ」のではなく「あなたが店を選ぶ」目線で書いています。差し替えるときも同じ目線で。
 -->
 <html lang="ja" data-root="../../">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><!-- 公開前の確認用。本番公開時に削除 -->
-<title>八百屋とごはん きたがき（上本町）の求人｜八百屋とごはん 採用サイト</title><!-- ★差し替え -->
-<meta name="description" content="大阪上本町駅から徒歩3分の「八百屋とごはん きたがき」で、正社員・アルバイトを募集しています。栄養士監修の定食を、朝から夜まで出すお店です。"><!-- ★差し替え -->
+<title>八百屋とごはん きたがき（上本町）で働く｜八百屋とごはん 採用サイト</title><!-- ★差し替え -->
+<meta name="description" content="上本町の「八百屋とごはん きたがき」で働きませんか。店長・北垣さんのこと、店のつくり方、時間帯ごとのお客さま、あなたが担える仕事を紹介します。"><!-- ★差し替え -->
 <link rel="icon" href="../../assets/img/logo-yaoya.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,12 +28,13 @@
       <img src="../../assets/img/logo-yaoya.png" alt="八百屋とごはん" width="58" height="58">
       <span><b>採用サイト</b>大阪・神戸 9店舗</span>
     </a>
-    <nav class="nav" aria-label="サイト内">
+    <nav class="nav" aria-label="ページ内">
       <ul>
-        <li><a href="#message">店長より</a></li>
-        <li><a href="#about">この店について</a></li>
+        <li><a href="#boss">店長のこと</a></li>
+        <li><a href="#making">店のつくり方</a></li>
+        <li><a href="#times">時間帯</a></li>
+        <li><a href="#seats">あなたの持ち場</a></li>
         <li><a href="#jobs">募集要項</a></li>
-        <li><a href="#access">アクセス</a></li>
         <li><a href="../">ほかの店舗</a></li>
       </ul>
     </nav>
@@ -42,8 +44,11 @@
 </header>
 <div class="drawer" id="drawer">
   <ul>
-    <li><a href="#message">店長より</a></li>
-    <li><a href="#about">この店について</a></li>
+    <li><a href="#boss">店長のこと</a></li>
+    <li><a href="#making">店のつくり方</a></li>
+    <li><a href="#times">時間帯とお客さま</a></li>
+    <li><a href="#seats">あなたが担う持ち場</a></li>
+    <li><a href="#days">この店を選ぶと</a></li>
     <li><a href="#jobs">募集要項</a></li>
     <li><a href="#access">アクセス</a></li>
     <li><a href="../">ほかの店舗</a></li>
@@ -53,99 +58,231 @@
 </div>
 
 <main>
-  <nav class="crumbs wrap" aria-label="パンくず">
-    <ol><li><a href="../../">採用トップ</a></li><li><a href="../">店舗一覧</a></li><li aria-current="page">きたがき（上本町）</li></ol><!-- ★差し替え -->
-  </nav>
 
-  <!-- ヒーロー -->
-  <section class="shop-hero" data-hero aria-labelledby="shop-title">
-    <div class="shop-hero__media">
-      <picture><!-- ★差し替え：店舗写真 -->
-        <source media="(min-width: 1024px)" srcset="../../assets/img/kitagaki-hero-pc.jpg">
-        <img src="../../assets/img/kitagaki-hero-sp.jpg" alt="店の前で両手を広げるきたがきのスタッフ" width="1000" height="1333" fetchpriority="high">
+  <!-- ヒーロー（全画面） -->
+  <section class="hero hero--shop" data-hero aria-labelledby="shop-title">
+    <div class="hero__media">
+      <picture><!-- ★差し替え：店舗の写真（PCは横長、スマホは縦長） -->
+        <source media="(min-width: 1024px)" srcset="../../assets/img/kg-hero-pc.jpg">
+        <img src="../../assets/img/kg-hero-sp.jpg" alt="店の前で両手を広げる店長の北垣さん" width="881" height="1567" fetchpriority="high">
       </picture>
-      <p class="shop-hero__name" aria-hidden="true">きたがき<small>上本町</small></p><!-- ★差し替え：のれん -->
     </div>
-    <div class="shop-hero__body">
-      <p class="shop-hero__brand">八百屋とごはん きたがき（上本町）</p>
-      <h1 id="shop-title">一緒に店をつくる人を<br>募集しています。</h1><!-- ★差し替え -->
-      <p class="lead">2026年7月、上本町にできた新しい店です。駅から歩いて3分、39席。カウンターと座敷があり、ひとりのお客さまも家族連れも来られます。</p><!-- ★差し替え -->
-      <div class="shop-hero__jobs" aria-label="募集中の職種"><span>正社員</span><span>アルバイト・パート</span></div><!-- ★差し替え --><span class="tbd" style="display:inline-block;margin-top:8px">【要確認】募集状況</span>
-      <div class="shop-hero__actions">
+    <div class="hero__body">
+      <h1 class="hero__title" id="shop-title">きたがき<small>八百屋とごはん　上本町</small></h1><!-- ★差し替え -->
+      <p class="hero__catch">上本町の食堂を、<br>北垣さんと一緒につくる。</p><!-- ★差し替え -->
+      <p class="hero__lead">2026年7月にできた、39席の定食屋です。まだ新しいこの店を、どんな店にしていくか。あなたも決める側に入れます。</p><!-- ★差し替え -->
+      <div class="hero__actions">
         <a class="btn btn--primary" href="#entry">この店に応募する</a>
-        <a class="btn btn--line" href="#">LINEで見学を予約</a><!-- 【要確認】LINE URL -->
+        <a class="btn btn--line" href="#">まず見学してみる</a><!-- 【要確認】LINE URL -->
       </div>
     </div>
   </section>
+
+  <nav class="crumbs wrap" aria-label="パンくず">
+    <ol><li><a href="../../">採用トップ</a></li><li><a href="../">店舗一覧</a></li><li aria-current="page">きたがき（上本町）</li></ol><!-- ★差し替え -->
+  </nav>
 
   <!-- オープニング募集のときだけ表示（body に is-opening） -->
   <section class="opening section" style="padding-bottom:0" aria-label="オープン情報">
     <div class="wrap">
       <div class="opening__box">
         <p style="font-family:var(--hand);font-size:22px">NEW OPEN ◯月◯日</p>
-        <h2 style="font-size:24px">オープニングメンバーを募集しています</h2>
+        <h2 style="font-size:24px">オープニングメンバーとして、最初の店づくりから</h2>
         <p>説明会：◯月◯日（◯）14:00〜／◯月◯日（◯）19:00〜　会場：店舗（工事中のため近くの会場）</p>
       </div>
     </div>
   </section>
 
-  <!-- 店長メッセージ -->
-  <section class="section" id="message" aria-labelledby="msg-title">
-    <div class="wrap message">
-      <img src="../../assets/img/staff-kitagaki.jpg" alt="キッチンに立つ店長" width="900" height="1125" loading="lazy"><!-- ★差し替え -->
-      <div>
-        <span class="heading__kicker">店長より</span>
-        <h2 id="msg-title">「ただいま」と言いたくなる店に<br>したいと思っています。<span class="tbd">【要確認】</span></h2>
-        <p>店長のメッセージが入ります。どうして八百屋とごはんで働き始めたのか、自分の名前の店で大事にしていること、どんな人と一緒に働きたいか。<span class="tbd">【要確認】取材後に差し替え</span></p>
-        <p>上本町は、近鉄の駅や学校、オフィスが近く、昼は会社員の方、夜は家族連れが多い街です。そんなお客さまに、毎日食べても体にやさしい定食を出しています。</p>
-        <p class="message__sign">店長<b>北垣 ◯◯</b> <span class="tbd">【要確認】</span></p><!-- ★差し替え -->
-      </div>
-    </div>
-  </section>
-
-  <!-- この店について -->
-  <section class="section section--kraft" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="heading">
-        <span class="heading__kicker">この店について</span>
-        <h2 id="about-title">上本町の、39席の食堂。</h2>
-      </div>
-      <div class="shop-info">
-        <dl><!-- ★差し替え -->
-          <div><dt>店名</dt><dd>八百屋とごはん きたがき</dd></div>
-          <div><dt>住所</dt><dd>大阪市天王寺区上本町6-4-17<br>カネマサ上本町101</dd></div>
-          <div><dt>アクセス</dt><dd>近鉄・大阪メトロ 大阪上本町駅から徒歩3分 <span class="tbd">【要確認】</span></dd></div>
-          <div><dt>営業時間</dt><dd>11:00〜23:00（L.O. 22:30）</dd></div>
-          <div><dt>席数</dt><dd>39席（カウンター・座敷あり）</dd></div>
-          <div><dt>オープン</dt><dd>2026年7月30日</dd></div>
-          <div><dt>スタッフ</dt><dd>◯名（社員◯名・アルバイト◯名） <span class="tbd">【要確認】</span></dd></div>
+  <!-- この人と働く -->
+  <section class="section" id="boss" aria-labelledby="boss-title">
+    <div class="wrap boss">
+      <figure class="boss__photo">
+        <img src="../../assets/img/kg-portrait.jpg" alt="店の前に立つ店長の北垣さん" width="1000" height="1250" loading="lazy"><!-- ★差し替え -->
+      </figure>
+      <div class="boss__body">
+        <span class="heading__kicker">この人と働く</span>
+        <h2 id="boss-title">店長　北垣 ◯◯ さん <span class="tbd">【要確認】</span></h2><!-- ★差し替え -->
+        <p class="boss__intro">のれんに入っている「きたがき」は、この人の名前です。<span class="tbd">【要確認】ひとこと紹介</span></p>
+        <dl class="boss__profile"><!-- ★差し替え：取材で確認 -->
+          <div><dt>入社</dt><dd>◯◯年 <span class="tbd">【要確認】</span></dd></div>
+          <div><dt>前の仕事</dt><dd>◯◯ <span class="tbd">【要確認】</span></dd></div>
+          <div><dt>好きな定食</dt><dd>◯◯定食 <span class="tbd">【要確認】</span></dd></div>
+          <div><dt>休みの日</dt><dd>◯◯ <span class="tbd">【要確認】</span></dd></div>
         </dl>
-        <div>
-          <h3 style="font-size:18px;margin-bottom:16px">働ける時間帯</h3>
-          <div class="slots"><!-- ★差し替え：バーは 9:00〜24:00 を100%とした位置 -->
-            <div class="slot"><b>朝〜昼</b><span>9:00〜15:00　仕込み・ランチ</span><div class="slot__bar"><i style="left:0;width:40%"></i></div></div>
-            <div class="slot"><b>昼〜夕方</b><span>11:00〜17:00　ランチ・片付け</span><div class="slot__bar"><i style="left:13%;width:40%"></i></div></div>
-            <div class="slot"><b>夜</b><span>17:00〜23:00　夜の営業・閉店</span><div class="slot__bar"><i style="left:53%;width:40%"></i></div></div>
-          </div>
-          <p style="font-size:13px;color:var(--muted);margin-top:12px">週2日・1日3時間から相談できます。<span class="tbd">【要確認】</span></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="qa"><!-- ★差し替え：インタビュー本文。いまは取材用の下書きです -->
+        <div class="qa__item">
+          <h3>なぜ、自分の名前の店を持とうと思ったんですか？</h3>
+          <p>お客さんとして食べに来ていた定食が好きで、働き始めました。仕込みから出すところまで全部この店でやるのが面白くて、いつか自分で一軒まかされたいと思うようになりました。</p>
         </div>
+        <div class="qa__item">
+          <h3>きたがきを、どんな店にしたいですか？</h3>
+          <p>上本町で働く人や近所の人が、昼も夜も「帰ってくる」ように寄れる食堂にしたいです。毎日食べても体が重くならない定食で。</p>
+        </div>
+        <div class="qa__item">
+          <h3>一緒に働く人に、任せたいことは？</h3>
+          <p>やってみたいことがあれば、まず言ってほしいです。小鉢の盛り付けでも、黒板の書き方でも。まだできたばかりの店なので、決まっていないことを一緒に決めていきたいです。</p>
+        </div>
+        <p class="qa__note"><span class="tbd">【要確認】</span> 上の回答は取材用の下書きです。北垣さんへの取材後に、ご本人の言葉に差し替えます。</p>
       </div>
     </div>
   </section>
 
-  <!-- 店の様子 -->
-  <section class="section" aria-labelledby="gallery-title">
+  <!-- この店のつくり方 -->
+  <section class="section section--kraft" id="making" aria-labelledby="making-title">
     <div class="wrap">
       <div class="heading">
-        <span class="heading__kicker">店の様子</span>
-        <h2 id="gallery-title">毎日、ここで仕込んでいます。</h2>
+        <span class="heading__kicker">この店のつくり方</span>
+        <h2 id="making-title">畑から、カウンターまで。<br>毎日、この手でつくっています。</h2>
       </div>
-      <div class="gallery"><!-- ★差し替え -->
-        <img src="../../assets/img/kitagaki-cook.jpg" alt="味噌汁をよそうスタッフ" width="900" height="675" loading="lazy">
-        <img src="../../assets/img/onions.jpg" alt="提携農家さんから届いた玉ねぎ" width="900" height="675" loading="lazy">
-        <img src="../../assets/img/saba.jpg" alt="継ぎ足しのタレで煮たサバ" width="900" height="675" loading="lazy">
-        <img src="../../assets/img/kitagaki-pour.jpg" alt="鍋のタレを移すスタッフ" width="900" height="675" loading="lazy">
+      <ol class="steps"><!-- ★差し替え -->
+        <li>
+          <img src="../../assets/img/kg-farm.jpg" alt="提携農家さんの畑で、玉ねぎのコンテナを運ぶ北垣さん" width="900" height="1125" loading="lazy">
+          <h3>畑へ行く</h3>
+          <p>提携農家さんの畑に行き、収穫を手伝うこともあります。</p>
+        </li>
+        <li>
+          <img src="../../assets/img/kg-peel.jpg" alt="玉ねぎの皮を手でむいているところ" width="900" height="1125" loading="lazy">
+          <h3>ひとつずつ、むく</h3>
+          <p>届いた玉ねぎは、手で皮をむいて仕込みます。</p>
+        </li>
+        <li>
+          <img src="../../assets/img/kg-cook.jpg" alt="大鍋で汁物をつくる北垣さん" width="900" height="1125" loading="lazy">
+          <h3>大鍋で、煮る</h3>
+          <p>汁物もお惣菜も、毎朝この店で仕込みます。</p>
+        </li>
+        <li>
+          <img src="../../assets/img/kg-saba.jpg" alt="サバの煮付けのタレを鍋に移す北垣さん" width="900" height="1125" loading="lazy">
+          <h3>タレを、継ぐ</h3>
+          <p>名物のサバの煮付けは、創業から継ぎ足しているタレで。</p>
+        </li>
+        <li>
+          <img src="../../assets/img/kg-counter.jpg" alt="カウンターに立って笑う北垣さん" width="900" height="1125" loading="lazy">
+          <h3>店に立つ</h3>
+          <p>できたての定食を、目の前のお客さまに出します。</p>
+        </li>
+      </ol>
+      <div class="rules">
+        <h3>きたがきの決めごと <span class="tbd">【要確認】</span></h3>
+        <ul>
+          <li><b>仕込みは、この店で。</b>作り置きを買わず、毎日ここでつくる。</li>
+          <li><b>常連さんの「いつもの」を覚える。</b>名前と好みを、みんなで共有する。</li>
+          <li><b>気づいたことは、誰でも言う。</b>入ったばかりでも、店長でも同じ。</li>
+        </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- 時間帯とお客さま -->
+  <section class="section" id="times" aria-labelledby="times-title">
+    <div class="wrap">
+      <div class="heading">
+        <span class="heading__kicker">時間帯とお客さま</span>
+        <h2 id="times-title">時間帯で、来る人も、<br>店の空気も変わります。</h2>
+        <p>近鉄の駅や学校、オフィスが近い上本町。どの時間に入るかで、仕事の中身も出会うお客さまも変わります。<span class="tbd">【要確認】客層</span></p>
+      </div>
+      <ol class="times"><!-- ★差し替え：バーは 9:00〜24:00 を100%とした位置 -->
+        <li class="time">
+          <div class="time__head">
+            <p class="time__clock">11:00<span>〜</span>14:00</p>
+            <h3>ランチ</h3>
+            <div class="time__bar" aria-hidden="true"><i style="left:13%;width:20%"></i></div>
+          </div>
+          <dl>
+            <div><dt>来るお客さま</dt><dd>近くの会社員、学生、駅を使う方。ひとりで手早く食べたい人が多い時間です。</dd></div>
+            <div><dt>この時間の仕事</dt><dd>ご案内、定食を出す、会計。テンポよく回すのが楽しい時間。</dd></div>
+            <div><dt>にぎわい</dt><dd><span class="meter" role="img" aria-label="にぎわい 5段階中5"><i></i><i></i><i></i><i></i><i></i></span></dd></div>
+          </dl>
+          <p class="time__fit">体を動かしながら働きたい日に</p>
+        </li>
+        <li class="time">
+          <div class="time__head">
+            <p class="time__clock">14:00<span>〜</span>17:00</p>
+            <h3>昼すぎ</h3>
+            <div class="time__bar" aria-hidden="true"><i style="left:33%;width:20%"></i></div>
+          </div>
+          <dl>
+            <div><dt>来るお客さま</dt><dd>近所の方、遅めのお昼の方。ゆっくり食べていく人が多い時間です。</dd></div>
+            <div><dt>この時間の仕事</dt><dd>夜の仕込み、お惣菜づくり。料理をじっくり覚えられる時間。</dd></div>
+            <div><dt>にぎわい</dt><dd><span class="meter" role="img" aria-label="にぎわい 5段階中2"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span></dd></div>
+          </dl>
+          <p class="time__fit">料理を身につけたい人に</p>
+        </li>
+        <li class="time">
+          <div class="time__head">
+            <p class="time__clock">17:00<span>〜</span>23:00</p>
+            <h3>夜</h3>
+            <div class="time__bar" aria-hidden="true"><i style="left:53%;width:40%"></i></div>
+          </div>
+          <dl>
+            <div><dt>来るお客さま</dt><dd>仕事帰りの方、家族連れ。定食とお酒で、会話が生まれる時間です。</dd></div>
+            <div><dt>この時間の仕事</dt><dd>定食とドリンクを出す、締めの片付け。常連さんとの話も仕事のうち。</dd></div>
+            <div><dt>にぎわい</dt><dd><span class="meter" role="img" aria-label="にぎわい 5段階中4"><i></i><i></i><i></i><i></i><i class="off"></i></span></dd></div>
+          </dl>
+          <p class="time__fit">人と話すのが好きな人に</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- あなたが担う持ち場 -->
+  <section class="section section--ink" id="seats" aria-labelledby="seats-title">
+    <div class="wrap">
+      <div class="heading">
+        <span class="heading__kicker">あなたが担う持ち場</span>
+        <h2 id="seats-title">この店で、どこを担うか。<br>あなたが選べます。</h2>
+        <p>いま空いている持ち場です。ひとつに決めなくても大丈夫。見学のときに、北垣さんと相談して決められます。<span class="tbd">【要確認】募集状況</span></p>
+      </div>
+      <ul class="seats"><!-- ★差し替え -->
+        <li class="seat">
+          <span class="seat__you" aria-hidden="true">あなた</span>
+          <p class="seat__type">アルバイト・パート</p>
+          <h3>ランチのホール</h3>
+          <p class="seat__time">11:00〜14:00　週2日〜</p>
+          <p>店の一番にぎやかな時間を回す人。常連さんの顔と「いつもの」を、最初に覚えるのもこの持ち場です。</p>
+        </li>
+        <li class="seat">
+          <span class="seat__you" aria-hidden="true">あなた</span>
+          <p class="seat__type">アルバイト・パート</p>
+          <h3>仕込みとキッチン</h3>
+          <p class="seat__time">9:00〜15:00　週2日〜</p>
+          <p>野菜をむいて、切って、煮る。この店の定食の土台をつくる人。料理をしっかり覚えたい人に。</p>
+        </li>
+        <li class="seat">
+          <span class="seat__you" aria-hidden="true">あなた</span>
+          <p class="seat__type">アルバイト・パート</p>
+          <h3>夜の店まわし</h3>
+          <p class="seat__time">17:00〜23:00　週2日〜</p>
+          <p>夜の定食とドリンク、閉店までを担う人。仕事帰りのお客さまとの会話が楽しい時間です。</p>
+        </li>
+        <li class="seat seat--main">
+          <span class="seat__you" aria-hidden="true">あなた</span>
+          <p class="seat__type">正社員</p>
+          <h3>北垣さんの右腕</h3>
+          <p class="seat__time">シフト制</p>
+          <p>仕込みの段取り、シフト、新しい仲間の教え方まで。店をまるごと一緒につくる人。いつか自分の名前の店へ。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- この店を選ぶと -->
+  <section class="section" id="days" aria-labelledby="days-title">
+    <div class="wrap">
+      <div class="heading">
+        <span class="heading__kicker">この店を選ぶと</span>
+        <h2 id="days-title">きたがきで働くと、<br>こんな毎日になります。</h2>
+      </div>
+      <ul class="days">
+        <li><b>考えた小鉢や盛り付けが、メニューに並ぶことがある。</b><span>できたばかりの店なので、決まっていないことが多い。言ったことが形になりやすい店です。<span class="tbd">【要確認】</span></span></li>
+        <li><b>農家さんの畑に行って、野菜の育ち方を知れる。</b><span>自分で収穫した玉ねぎを、店でむいて煮る日もあります。</span></li>
+        <li><b>店長のすぐ隣で、店のつくり方を覚えられる。</b><span>仕込みの段取りも、常連さんとの付き合い方も、近くで見て学べます。</span></li>
+        <li><b>働く時間を、自分の生活に合わせて選べる。</b><span>昼だけ、夜だけ、仕込みだけ。週2日から相談できます。</span></li>
+        <li><b>まかないも、栄養士が監修した店の定食。</b><span>働きながら、自分の体も整えられます。<span class="tbd">【要確認】</span></span></li>
+        <li><b>いつか、のれんに自分の名前を。</b><span>店長になれば、店の名前にあなたの名前が入ります。<a href="../../#noren">店長までの道のり</a></span></li>
+      </ul>
     </div>
   </section>
 
@@ -154,28 +291,28 @@
     <div class="wrap">
       <div class="heading">
         <span class="heading__kicker">募集要項</span>
-        <h2 id="jobs-title">きたがきで募集している仕事</h2><!-- ★差し替え -->
+        <h2 id="jobs-title">きたがきの募集要項</h2><!-- ★差し替え -->
       </div>
       <div data-tabs>
         <div class="tabs__list" role="tablist" aria-label="雇用形態">
-          <button class="tabs__btn" role="tab" id="tab-full" aria-controls="panel-full" aria-selected="true">正社員</button>
-          <button class="tabs__btn" role="tab" id="tab-part" aria-controls="panel-part" aria-selected="false" tabindex="-1">アルバイト・パート</button>
+          <button class="tabs__btn" role="tab" id="tab-part" aria-controls="panel-part" aria-selected="true">アルバイト・パート</button>
+          <button class="tabs__btn" role="tab" id="tab-full" aria-controls="panel-full" aria-selected="false" tabindex="-1">正社員</button>
         </div>
-        <div class="tabs__panel req" role="tabpanel" id="panel-full" aria-labelledby="tab-full">
+        <div class="tabs__panel req" role="tabpanel" id="panel-part" aria-labelledby="tab-part">
           <dl>
-            <div><dt>仕事内容</dt><dd>ホール・キッチン業務。慣れてきたら仕込みの段取りやシフト管理もお任せします。</dd></div>
+            <div><dt>持ち場</dt><dd>ランチのホール／仕込みとキッチン／夜の店まわし（<a href="#seats">くわしく</a>）</dd></div>
+            <div><dt>給与</dt><dd>時給1,200円〜 <span class="tbd">【要確認】</span>、交通費支給</dd></div>
+            <div><dt>勤務時間</dt><dd>週2日・1日3時間〜。持ち場の時間帯から相談</dd></div>
+            <div><dt>経験</dt><dd>なくて大丈夫です。学生、主婦・主夫、ダブルワークの方も</dd></div>
+          </dl>
+        </div>
+        <div class="tabs__panel req" role="tabpanel" id="panel-full" aria-labelledby="tab-full" hidden>
+          <dl>
+            <div><dt>持ち場</dt><dd>北垣さんの右腕として、ホール・キッチンから店づくり全体まで</dd></div>
             <div><dt>給与</dt><dd>月給26万円〜 <span class="tbd">【要確認】</span></dd></div>
             <div><dt>勤務時間</dt><dd>9:00〜24:00の間でシフト制 <span class="tbd">【要確認】</span></dd></div>
             <div><dt>休日・待遇</dt><dd>週休2日制、昇給、家族手当、各種社会保険完備、まかないあり <span class="tbd">【要確認】</span></dd></div>
-            <div><dt>勤務地</dt><dd>八百屋とごはん きたがき（大阪上本町駅から徒歩3分）</dd></div>
-          </dl>
-        </div>
-        <div class="tabs__panel req" role="tabpanel" id="panel-part" aria-labelledby="tab-part" hidden>
-          <dl>
-            <div><dt>仕事内容</dt><dd>ホール（ご案内、配膳、会計）またはキッチン（仕込み、盛り付け）</dd></div>
-            <div><dt>給与</dt><dd>時給1,200円〜 <span class="tbd">【要確認】</span>、交通費支給</dd></div>
-            <div><dt>勤務時間</dt><dd>週2日・1日3時間〜、上の「働ける時間帯」から相談</dd></div>
-            <div><dt>こんな方に</dt><dd>上本町・天王寺・谷町九丁目エリアに住んでいる方、通学・通勤している方</dd></div>
+            <div><dt>その先</dt><dd>店長になると、店の名前にあなたの名前が入ります</dd></div>
           </dl>
         </div>
       </div>
@@ -188,8 +325,12 @@
       <div>
         <span class="heading__kicker">アクセス</span>
         <h2 id="access-title" style="font-size:clamp(24px,3.6vw,34px);margin-bottom:20px">大阪上本町駅から、歩いて3分。</h2>
-        <p>大阪市天王寺区上本町6-4-17 カネマサ上本町101</p>
-        <p style="margin-top:12px;color:var(--muted);font-size:14px">近鉄「大阪上本町」駅、大阪メトロ「谷町九丁目」駅が近く、通勤・通学の途中で寄りやすい場所です。<span class="tbd">【要確認】</span></p>
+        <dl><!-- ★差し替え -->
+          <div><dt>店名</dt><dd>八百屋とごはん きたがき</dd></div>
+          <div><dt>住所</dt><dd>大阪市天王寺区上本町6-4-17<br>カネマサ上本町101</dd></div>
+          <div><dt>営業時間</dt><dd>11:00〜23:00（L.O. 22:30）</dd></div>
+          <div><dt>席数</dt><dd>39席（カウンター・座敷あり）</dd></div>
+        </dl>
       </div>
       <div class="map">
         <iframe title="八百屋とごはん きたがきの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -215,7 +356,7 @@
           <div><b>栄養士が監修した定食</b><span>元気定食、回復定食、一日定食。その日の体に合わせて選べます。</span></div>
         </a>
         <a href="../../#noren">
-          <img src="../../assets/img/noren.jpg" alt="" width="1100" height="1375" loading="lazy">
+          <img src="../../assets/img/logos/kitagaki.png" alt="" width="360" height="360" loading="lazy">
           <div><b>店の名前は、店長の名前</b><span>いつか、のれんに自分の名前を。店長までの道のり。</span></div>
         </a>
         <a href="../">
@@ -231,12 +372,13 @@
     <div class="wrap">
       <div class="heading">
         <span class="heading__kicker">応募する</span>
-        <h2 id="entry-title">きたがきで働いてみませんか。</h2><!-- ★差し替え -->
+        <h2 id="entry-title">決める前に、<br>まず店を見に来てください。</h2><!-- ★差し替え -->
+        <p>営業中の店で、北垣さんと話してから決められます。合わないと思ったら、そこで終わりで大丈夫です。</p>
       </div>
       <div class="entry">
         <div class="entry__line">
           <h3>まずは見学から</h3>
-          <p>営業中のお店を見てから決めたい方は、LINEで希望の日時を送ってください。</p>
+          <p>見てみたい時間帯（ランチ・昼すぎ・夜）と日にちを、LINEで送ってください。</p>
           <a class="btn btn--line" href="#">LINEで見学を予約する</a><!-- 【要確認】LINE URL -->
         </div>
         <!-- 【要確認】送信先を設定。希望店舗はこの店が選ばれた状態で開きます（data-default） -->
@@ -246,10 +388,10 @@
             <div><label for="f-tel">電話番号<span class="req-mark">必須</span></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
           </div>
           <div class="form__row">
-            <div><label for="f-job">希望する働き方<span class="req-mark">必須</span></label>
+            <div><label for="f-job">気になる持ち場<span class="req-mark">必須</span></label>
               <select id="f-job" name="job" required>
                 <option value="">選んでください</option>
-                <option>正社員</option><option>アルバイト・パート</option><option>まだ決めていない</option>
+                <option>ランチのホール</option><option>仕込みとキッチン</option><option>夜の店まわし</option><option>正社員（北垣さんの右腕）</option><option>見学してから決めたい</option>
               </select>
             </div>
             <div><label for="f-store">希望する店舗</label><select id="f-store" name="store" data-default="kamihonmachi"></select></div><!-- ★差し替え -->
@@ -282,7 +424,7 @@
 </footer>
 
 <div class="fixed-cta">
-  <a class="btn btn--line" href="#">見学を予約</a>
+  <a class="btn btn--line" href="#">見学してみる</a>
   <a class="btn btn--primary" href="#entry">この店に応募</a>
 </div>
 
